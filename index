@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lionshire Railroads</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="railway-logo">
+            <h2>L.S.R.</h2>
+            <p>Lionshire Railroads</p>
+            <div class="logo-line"></div>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-item active" onclick="showPage('home', this)">
+                Station Entrance
+            </button>
+
+            <button class="nav-item" onclick="showPage('cargo', this)">
+                Cargo Grid
+            </button>
+
+            <button class="nav-item" onclick="showPage('seatwork', this)">
+                Personnel Office
+            </button>
+
+            <button class="nav-item" onclick="showPage('elements', this)">
+                Cargo Dispatch Office
+            </button>
+
+            <button class="nav-item" onclick="showPage('clubs', this)">
+                Staff Registry
+            </button>
+
+            <button class="nav-item" onclick="showPage('creator', this)">
+                Meet the Creator
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>EST. L.S.R.</p>
+            <small>Railway Management Department</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+
+        <!-- HOME -->
+        <section id="home" class="page-section active">
+
+            <div class="content-panel home-panel">
+
+                <p class="eyebrow">LIONSHIRE RAILWAY DEPARTMENT</p>
+
+                <h1>Welcome Aboard.</h1>
+
+                <div class="gold-divider"></div>
+
+                <p class="home-description">
+                    A railway network dedicated to the transportation of passengers, resources, and correspondence throughout the territories.
+                </p>
+
+                <p class="home-subtitle">
+                    Connecting stations. Delivering possibilities.
+                </p>
+
+                <div class="home-stamp">
+                    <span>L.S.R.</span>
+                    <small>OFFICIAL RAILWAY NETWORK</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Cargo Grid -->
+        <section id="cargo" class="page-section">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">DEPARTMENT DIRECTORY</p>
+
+                <h1>Cargo</h1>
+
+                <p class="section-description">
+                    An overview of the three primary sectors operating under the Lionshire Railroads.
+                </p>
+
+                <div class="cargo-grid">
+
+                    <!-- TRANSIT -->
+                    <div class="cargo-card">
+
+                        <div class="cargo-symbol">Ⅰ</div>
+
+                        <h2>Transit</h2>
+
+                        <p>
+                            Responsible for the transportation of passengers and personnel between stations. This sector conducts route coordination, railway scheduling, station operations, and the passage of trains.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARGO -->
+                    <div class="cargo-card">
+
+                        <div class="cargo-symbol">Ⅱ</div>
+
+                        <h2>Cargo</h2>
+
+                        <p>
+                            Dedicated to the distribution of goods and essential resources. This includes agricultural products, lumber, industrial materials, medicinal supplies, and other commodities transported throughout the network.
+                        </p>
+
+                    </div>
+
+
+                    <!-- COMMUNICATION -->
+                    <div class="cargo-card">
+
+                        <div class="cargo-symbol">Ⅲ</div>
+
+                        <h2>Communication</h2>
+
+                        <p>
+                            Responsible for correspondence and information exchange between stations and distant territories. Its duties include postal transportation, official documents, dispatch notices, and personal letters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PERSONEL -->
+        <section id="seatwork" class="page-section">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">PERSONEL DEPARTMENT</p>
+
+                <h1>Conductor Verification</h1>
+
+                <p class="section-description">
+                    Verify the assigned conductor of a registered railway service. Both entries must match an authorised personnel record. Failure to comply will result in termination
+                </p>
+
+
+                <div class="form-container">
+
+                    <label for="check_first">Train Name</label>
+
+                    <input
+                        type="text"
+                        id="check_first"
+                        class="form-control"
+                        placeholder="Enter train name"
+                    >
+
+                    <label for="check_last">Conductor Name</label>
+
+                    <input
+                        type="text"
+                        id="check_last"
+                        class="form-control"
+                        placeholder="Enter conductor name"
+                    >
+
+                    <button
+                        class="railway-button"
+                        py-click="check_member">
+                        Verify Personnel
+                    </button>
+
+                    <div id="check_result" class="result-panel">
+                        Awaiting personnel verification...
+                    </div>
+
+                </div>
+
+
+                <div class="record-list">
+
+                    <h2>Authorised Personnel Records</h2>
+
+                    <p>Foxington Express — Foxington Eskela</p>
+
+                    <p>Delas Fonso Bullet — Alfonso Bourse</p>
+
+                    <p>Elly Tu Cargo — Elly Tu Lares Aliana</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CARGO DISPATCH -->
+        <section id="elements" class="page-section">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">LOGISTICS AND DISTRIBUTION</p>
+
+                <h1>Cargo Dispatch Office</h1>
+
+                <p class="section-description">
+                    Enter a registered train name to retrieve its current cargo assignment and dispatch information.
+                </p>
+
+
+                <div class="form-container">
+
+                    <label for="element_name">Registered Train</label>
+
+                    <input
+                        type="text"
+                        id="element_name"
+                        class="form-control"
+                        placeholder="Enter train name"
+                    >
+
+                    <button
+                        class="railway-button"
+                        py-click="element_checker">
+                        Search Cargo Registry
+                    </button>
+
+                    <div id="result" class="result-panel">
+                        Cargo registry awaiting input...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STAFF REGISTRY -->
+        <section id="clubs" class="page-section">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">HUMAN(strictly no ai) RESOURCES DEPARTMENT</p>
+
+                <h1>Staff Registry</h1>
+
+                <p class="section-description">
+                    Register prospective railway personnel
+                    into the Lionshire staff database.
+                    Leave all Artificial commitments behind
+                </p>
+
+
+                <div class="form-container">
+
+                    <label for="first_name">First Name</label>
+
+                    <input
+                        type="text"
+                        id="first_name"
+                        class="form-control"
+                        placeholder="Enter first name"
+                    >
+
+
+                    <label for="last_name">Last Name</label>
+
+                    <input
+                        type="text"
+                        id="last_name"
+                        class="form-control"
+                        placeholder="Enter last name"
+                    >
+
+
+                    <label for="staff_role">Position</label>
+
+                    <select id="staff_role" class="form-control">
+
+                        <option value="Conductor">Conductor</option>
+
+                        <option value="Engineer">Engineer</option>
+
+                    </select>
+
+
+                    <button
+                        class="railway-button"
+                        py-click="add_member">
+                        Register Personel
+                    </button>
+
+
+                    <div id="output" class="result-panel">
+                        Train registry awaiting new personel...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MEET THE CREATOR -->
+        <section id="creator" class="page-section">
+
+            <div class="content-panel creator-file">
+
+                <p class="eyebrow">PERSONAL RECORD</p>
+
+                <h1>Meet the Creator</h1>
+
+                <div class="gold-divider"></div>
+
+                <p>
+                    Good morning, good afternoon, or good night. I am Mikaela Burac, and I made the Lionshire Railroads based of my fictional universe.
+                </p>
+
+                <p>
+                    This project is based entirely on my love for transportation systems and how trains, fighter jets, and cruise ships operate. I find their systems interesting, especially their organisation and cleanliness.
+                </p>
+
+                <p>
+                    Some of my recent hobbies include baking, digital and traditional arts, wire art, contemporary art, and occasionally researching random subjects that pique my interest.
+                </p>
+
+                <p>
+                    My dream is to become either an engineer someone in the arts, working in the field of creation.
+                </p>
+
+
+                <div class="creator-quote">
+
+                    <p>
+                        "Do you have anybody that does this better unbroken than I do broken?"
+                    </p>
+
+                    <small>
+                        — Will Graham, Red Dragon
+                    </small>
+
+                </div>
+
+
+                <p class="creator-ending">
+                    I hope one day I can finally be able to prove I am worth more than what I am.
+                </p>
+
+
+                <div class="creator-signature">
+                    <p>Mikaela Burac</p>
+                    <small>Creator of Lionshire Railroads</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- NAVIGATION PANEL -->
+    <script>
+
+        function showPage(pageId, clickedButton) {
+
+            const pages = document.querySelectorAll(".page-section");
+
+            const buttons = document.querySelectorAll(".nav-item");
+
+
+            pages.forEach(page => {
+                page.classList.remove("active");
+            });
+
+
+            buttons.forEach(button => {
+                button.classList.remove("active");
+            });
+
+
+            document.getElementById(pageId).classList.add("active");
+
+            clickedButton.classList.add("active");
+
+        }
+
+    </script>
+
+
+    <!-- PYTHON SCRIPT -->
+    <script type="py" src="./main.py" config='{"packages": []}'></script>
+
+</body>
+</html>
